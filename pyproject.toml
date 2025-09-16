@@ -1,0 +1,34 @@
+[project]
+name = "test-traceloop"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "loguru>=0.7.3",
+    "openai>=1.35.0",
+    "python-dotenv>=1.1.1",
+    "rich>=13.0.0",
+    "traceloop-sdk>=0.47.1",
+    "typer>=0.12.5",
+    "streamlit>=1.36.0",
+    "pandas>=2.1.0",
+]
+
+[project.scripts]
+math-agent = "test_traceloop.main:main"
+math-typer = "test_traceloop.cli:main"
+
+[build-system]
+requires = [
+    "setuptools>=69",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["test_traceloop*"]
